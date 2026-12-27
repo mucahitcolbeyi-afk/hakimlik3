@@ -891,7 +891,6 @@ function hedefDegistir() {
   }
 }
 window.addEventListener("load", () => {
-  setTimeout(() => document.getElementById("splashScreen").classList.add("hidden"), 800);
   const kayitliKey = localStorage.getItem("hakimlik_gemini_key") || "";
   if (kayitliKey) {
     document.getElementById("geminiApiKeyInput").value = kayitliKey;
@@ -8249,6 +8248,7 @@ Mevcut Açıklama: ${soru.aciklama || "-"}`;
   };
 
   setInterval(() => {
+    if (document.hidden) return;
     const bar = document.getElementById("devKaliteBar");
     if (!bar) return;
     const homeEl = document.getElementById("viewHome");
@@ -8627,7 +8627,6 @@ window.addEventListener("load", () => {
 .arac-satiri { flex-wrap:nowrap !important; gap:4px !important; }
 .arac-satiri .btn.simge { flex:1 1 0; min-width:0; padding:8px 0; }
 .arac-satiri .btn.simge.hidden { display:none; }
-#btnBegen { background:#16A34A; } #btnBegenme { background:#DC2626; }
 </style>
 <script>
 window.addEventListener("load", () => {
@@ -8942,11 +8941,6 @@ body[data-path="hukum"] { --accent:#fbbf24; --yol-isik:rgba(251,191,36,.4); }
 body[data-path="bilge"] { --accent:#34d399; --yol-isik:rgba(52,211,153,.4); }
 #textQuestionBox { border-top:3px solid var(--accent); box-shadow:0 8px 25px rgba(0,0,0,.65),0 0 15px var(--yol-isik); }
 .opt-btn:hover { box-shadow:0 0 12px var(--yol-isik); }
-.opt-letter { font-family:Georgia,serif; color:var(--accent) !important; background:#060a14 !important; border:1.5px solid var(--accent); border-radius:4px !important; }
-body[data-path="kahin"] .opt-letter { border:0; box-shadow:none; clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:var(--accent) !important; color:#060a14 !important; }
-body[data-path="seyirci"] .opt-letter { border:0; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); background:var(--accent) !important; color:#060a14 !important; }
-body[data-path="hukum"] .opt-letter { border-radius:0 !important; border-width:2px; }
-body[data-path="bilge"] .opt-letter { border:4px double var(--accent); }
 .opt-btn.correct { box-shadow:0 0 15px rgba(16,185,129,.45); }
 .opt-btn.wrong { box-shadow:0 0 15px rgba(239,68,68,.45); }
 .opt-btn.correct::after { content:"✓ MÜHÜRLENDİ"; margin-left:auto; font-size:10px; color:#6ee7b7; white-space:nowrap; }
@@ -8965,6 +8959,7 @@ window.addEventListener("load", () => setTimeout(() => {
   const YOL = { KAHIN:["kahin","◈ KADER GÖZLEMCİSİ"], SEYIRCI:["seyirci","◉ ZİHİN SEYİRCİSİ"], HATIP:["hukum","⚖ KANUN MÜHÜRDARI"], SAVASCI:["bilge","❖ RÜN KORUYUCUSU"] };
   const rozet = document.createElement("span"); rozet.id = "yolRozet"; document.getElementById("soruSayac").before(rozet);
   const tema = () => {
+    if (document.hidden) return;
     let st = {}; try { st = JSON.parse(localStorage.getItem("hakimlik_kadim_dizi_v1")) || {}; } catch (e) {}
     const y = YOL[st.yol];
     if (y) document.body.dataset.path = y[0]; else delete document.body.dataset.path;
@@ -9060,23 +9055,6 @@ window.addEventListener("load", () => setTimeout(() => {
 }
 
 </style>
-<style id="duzeltme-v17">
-#btnBegen,.ak-begen{background:#16A34A!important;border-color:#16A34A!important;color:#fff!important}
-#btnBegenme,.ak-begenme{background:#DC2626!important;border-color:#DC2626!important;color:#fff!important}
-#nedenKutu{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-#tqDersTag,#tqAltKonuTag{display:none!important}
-.app-header .dizi-chibi-box{width:128px!important;height:128px!important;min-width:128px!important}
-@media(max-width:600px){.app-header .dizi-chibi-box{width:108px!important;height:108px!important;min-width:108px!important}}
-#gpStoreHomeBanner{display:none!important}
-#viewHome .grid-menu .mod-card.donate{order:999;grid-column:1/-1}
-body{--bg:#14193a;--card:#1f2657;--card-hover:#2a336f}
-body[data-path="kahin"]{--bg:#082f49;--card:#0c4266;--card-hover:#115580}
-body[data-path="seyirci"]{--bg:#2e1352;--card:#431d73;--card-hover:#552891}
-body[data-path="hukum"]{--bg:#3a2506;--card:#53370c;--card-hover:#6b4812}
-body[data-path="bilge"]{--bg:#05372a;--card:#0a4d3b;--card-hover:#10634d}
-body,#arsiv{background:linear-gradient(180deg,var(--card),var(--bg) 420px) var(--bg)!important}
-#viewHome .mod-card{background:var(--card)!important}
-</style>
 <script>
 window.addEventListener("load",()=>setTimeout(()=>{
   const $=id=>document.getElementById(id), kaydet=s=>db.transaction("sorular","readwrite").objectStore("sorular").put(s);
@@ -9162,18 +9140,6 @@ window.addEventListener("load",()=>setTimeout(()=>{
   new MutationObserver(panel).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 },600));
 </script>
-<style id="v18">
-#viewHome .grid-menu .mod-card{min-height:148px!important;padding:14px!important}
-#viewHome .mod-card .mod-title{font-size:15.5px!important}
-#viewHome .mod-card .mod-desc{font-size:12.5px!important}
-#ozetSayacBanner{color:#fbbf24!important;white-space:nowrap;text-align:center;font-weight:800;font-size:clamp(10px,3.4vw,15px)!important;margin:8px 0!important}
-#splashScreen .splash-title{animation:altin 2s forwards}
-@keyframes altin{from{color:#38bdf8}to{color:#fbbf24}}
-.kisi{max-width:min(78vw,360px);max-height:52vh;border-radius:20px;border:2px solid #fbbf24;animation:nefes 2.4s ease-in-out infinite}
-@keyframes nefes{50%{transform:scale(1.035);box-shadow:0 0 28px #fbbf2488}}
-.kisi-soz{color:#fde68a;font-size:17px;font-weight:700;margin:14px 6px;text-align:center}
-#buyukProfil{position:fixed;inset:0;z-index:100600;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-</style>
 <script>
 (()=>{
   // İleride hareketli resim: "KAHIN":"kahin.gif" gibi ekle
@@ -9205,10 +9171,7 @@ window.addEventListener("load",()=>setTimeout(()=>{
     let sure=2500;
     if(k&&k.src){splash.querySelector(".splash-logo-container")?.remove();splash.querySelector(".splash-sub")?.remove();splash.querySelector(".loader-bar")?.remove();ciz(splash,k,k.soz[0]);sure=4500;}
     splash.onclick=gizle;
-    // Eski 800 ms'lik kapatmayı geçersiz kılar
-    splash.style.setProperty("display","flex","important");
-    const bitir=()=>{splash.style.removeProperty("display");gizle()};
-    setTimeout(bitir,sure);splash.onclick=bitir;
+    setTimeout(gizle,sure);
     const b=document.getElementById("ozetSayacBanner"),h=document.querySelector("#viewHome .app-header");
     if(b&&h){h.after(b);
       const kisalt=()=>{const m=b.textContent.match(/Aktif (\d+).*?: (\d+).*?: (\d+)/);if(m)b.textContent=`Aktif ${m[1]} • Bekleyen ${m[2]} • Hatalı ${m[3]} soru`};
@@ -9232,8 +9195,32 @@ window.addEventListener("load",()=>setTimeout(()=>{
   });
 })();
 </script>
-<style id="v19">
-#tqSecenekAlani .opt-letter{border-radius:10px!important;clip-path:none!important;border:0!important}
+<style id="duzeltmeler">
+#btnBegen,.ak-begen{background:#16A34A!important;border-color:#16A34A!important;color:#fff!important}
+#btnBegenme,.ak-begenme{background:#DC2626!important;border-color:#DC2626!important;color:#fff!important}
+#nedenKutu{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#tqDersTag,#tqAltKonuTag{display:none!important}
+#gpStoreHomeBanner{display:none!important}
+#viewHome .grid-menu .mod-card.donate{order:999;grid-column:1/-1}
+body{--bg:#14193a;--card:#1f2657;--card-hover:#2a336f}
+body[data-path="kahin"]{--bg:#082f49;--card:#0c4266;--card-hover:#115580}
+body[data-path="seyirci"]{--bg:#2e1352;--card:#431d73;--card-hover:#552891}
+body[data-path="hukum"]{--bg:#3a2506;--card:#53370c;--card-hover:#6b4812}
+body[data-path="bilge"]{--bg:#05372a;--card:#0a4d3b;--card-hover:#10634d}
+body,#arsiv{background:linear-gradient(180deg,var(--card),var(--bg) 420px) var(--bg)!important}
+#viewHome .mod-card{background:var(--card)!important}
+#viewHome .grid-menu .mod-card{min-height:148px!important;padding:14px!important}
+#viewHome .mod-card .mod-title{font-size:15.5px!important}
+#viewHome .mod-card .mod-desc{font-size:12.5px!important}
+#ozetSayacBanner{color:#fbbf24!important;white-space:nowrap;text-align:center;font-weight:800;font-size:clamp(10px,3.4vw,15px)!important;margin:8px 0!important}
+#splashScreen .splash-title{animation:altin 2s forwards}
+@keyframes altin{from{color:#38bdf8}to{color:#fbbf24}}
+.kisi{max-width:min(78vw,360px);max-height:52vh;border-radius:20px;border:2px solid #fbbf24;animation:nefes 2.4s ease-in-out infinite}
+@keyframes nefes{50%{transform:scale(1.035);box-shadow:0 0 28px #fbbf2488}}
+.kisi-soz{color:#fde68a;font-size:17px;font-weight:700;margin:14px 6px;text-align:center}
+#buyukProfil{position:fixed;inset:0;z-index:100600;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#tqSecenekAlani .opt-letter{font-family:Georgia,serif;border-radius:10px!important;border:0!important}
+.opt-letter{color:var(--accent)!important;background:#060a14!important}
 body[data-path="kahin"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#7dd3fc,#2563eb)!important;color:#fff!important;box-shadow:0 0 10px #2563eb99!important}
 body[data-path="seyirci"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#d8b4fe,#7c3aed)!important;color:#fff!important;box-shadow:0 0 10px #7c3aed99!important}
 body[data-path="hukum"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#fde68a,#d97706)!important;color:#1f1300!important;box-shadow:0 0 10px #d9770699!important}
@@ -9244,12 +9231,12 @@ body[data-path="bilge"] #tqSecenekAlani .opt-letter{background:linear-gradient(1
 
 <style id="profil-gorsel-buyutme-v2">
 /* Sol üst profil portresi: masaüstünde belirgin, telefonda da rahat seçilir. */
-.app-header .dizi-chibi-box { width:88px !important; height:88px !important; min-width:88px !important; border-radius:18px !important; }
+.app-header .dizi-chibi-box { width:128px !important; height:128px !important; min-width:128px !important; border-radius:18px !important; }
 .app-header .dizi-chibi-avatar, .app-header .dizi-chibi-avatar .yol-portre { width:100% !important; height:100% !important; }
 .app-header .dizi-chibi-avatar .yol-portre { object-fit:cover !important; object-position:center 25% !important; border-radius:16px !important; }
 .dizi-hud { background-blend-mode:normal; background-position:center 35%; background-size:cover; }
 @media (max-width:600px) {
-  .app-header .dizi-chibi-box { width:72px !important; height:72px !important; min-width:72px !important; border-radius:15px !important; }
+  .app-header .dizi-chibi-box { width:108px !important; height:108px !important; min-width:108px !important; border-radius:15px !important; }
   .app-header .dizi-chibi-avatar .yol-portre { border-radius:13px !important; }
   .header-left { gap:9px !important; }
 }
